@@ -1,0 +1,257 @@
+// ============================================================
+// 内置测试数据（任务要求：测试网具与航次自行构造）
+// 3 套网具均按真实网片表构建，仿真结点预算 ≥ 52000；
+// 航次的「网位仪实测记录」与「标定仿真轨迹」由 scripts/verify.ts
+// 运行物理内核 + 标定搜索后生成到 seed-data.generated.ts。
+// ============================================================
+import type { BoardSpec, Condition, ConditionLike, GearSpec, Voyage } from '../core/types';
+
+const T0 = 1763452800000; // 2026-11-18 00:00 UTC（固定时间戳，保证种子可复现）
+
+export const DEFAULT_BOARDS: BoardSpec[] = [
+  {
+    id: 'board-v65',
+    name: 'V型曲面网板 6.5㎡',
+    kind: 'V 型曲面（钢+木）',
+    areaM2: 6.5,
+    attackAngleDeg: 22,
+    massKg: 1850,
+    cd: 1.55,
+    clMax: 1.25,
+    builtin: true,
+  },
+  {
+    id: 'board-r42',
+    name: '矩形钢质网板 4.2㎡',
+    kind: '矩形平板（钢制）',
+    areaM2: 4.2,
+    attackAngleDeg: 18,
+    massKg: 1200,
+    cd: 1.72,
+    clMax: 1.05,
+    builtin: true,
+  },
+  {
+    id: 'board-e50',
+    name: '椭圆形网板 5.0㎡',
+    kind: '椭圆形机翼型',
+    areaM2: 5.0,
+    attackAngleDeg: 26,
+    massKg: 1500,
+    cd: 1.45,
+    clMax: 1.38,
+    builtin: true,
+  },
+];
+
+export const DEFAULT_GEARS: GearSpec[] = [
+  {
+    id: 'gear-yt520',
+    name: '远洋中层拖网 YT-520',
+    kind: 'midwater',
+    vessel: '浙远渔 889',
+    netLengthM: 128,
+    mouthWidthDesignM: 52,
+    mouthHeightDesignM: 11.5,
+    meshSizeMm: 180,
+    twineDiaMm: 3.6,
+    material: 'PE',
+    floatsKg: 620,
+    ballastKg: 1450,
+    twineCd: 1.25,
+    meshDragFactor: 2.4,
+    nodeBudget: 58000,
+    createdAt: T0,
+    builtin: true,
+    panels: [
+      { id: 'p-top', name: '背网（上网片）', role: 'top', meshSizeMm: 200, twineDiaMm: 3.6, widthMeshes: 240, lengthMeshes: 460, cutRatio: 0.55 },
+      { id: 'p-bot', name: '腹网（下网片）', role: 'bottom', meshSizeMm: 180, twineDiaMm: 3.8, widthMeshes: 240, lengthMeshes: 460, cutRatio: 0.5 },
+      { id: 'p-sr', name: '右侧网', role: 'sideR', meshSizeMm: 160, twineDiaMm: 3.4, widthMeshes: 96, lengthMeshes: 460, cutRatio: 0.45 },
+      { id: 'p-sl', name: '左侧网', role: 'sideL', meshSizeMm: 160, twineDiaMm: 3.4, widthMeshes: 96, lengthMeshes: 460, cutRatio: 0.45 },
+      { id: 'p-wr', name: '右翼网（袖网）', role: 'wingR', meshSizeMm: 320, twineDiaMm: 4.2, widthMeshes: 132, lengthMeshes: 280, cutRatio: 0.3 },
+      { id: 'p-wl', name: '左翼网（袖网）', role: 'wingL', meshSizeMm: 320, twineDiaMm: 4.2, widthMeshes: 132, lengthMeshes: 280, cutRatio: 0.3 },
+      { id: 'p-cod', name: '网囊（取鱼部）', role: 'codend', meshSizeMm: 72, twineDiaMm: 4.6, widthMeshes: 176, lengthMeshes: 200, cutRatio: 0.85 },
+    ],
+  },
+  {
+    id: 'gear-dw380',
+    name: '底层拖网 DW-380',
+    kind: 'bottom',
+    vessel: '闽连渔 621',
+    netLengthM: 96,
+    mouthWidthDesignM: 40,
+    mouthHeightDesignM: 7.5,
+    meshSizeMm: 140,
+    twineDiaMm: 3.2,
+    material: 'PA',
+    floatsKg: 260,
+    ballastKg: 2100,
+    twineCd: 1.3,
+    meshDragFactor: 2.6,
+    nodeBudget: 54000,
+    createdAt: T0 + 1,
+    builtin: true,
+    panels: [
+      { id: 'd-top', name: '背网', role: 'top', meshSizeMm: 160, twineDiaMm: 3.4, widthMeshes: 180, lengthMeshes: 360, cutRatio: 0.5 },
+      { id: 'd-bot', name: '腹网（加重）', role: 'bottom', meshSizeMm: 140, twineDiaMm: 4.0, widthMeshes: 180, lengthMeshes: 360, cutRatio: 0.45 },
+      { id: 'd-sr', name: '右侧网', role: 'sideR', meshSizeMm: 120, twineDiaMm: 3.0, widthMeshes: 80, lengthMeshes: 360, cutRatio: 0.4 },
+      { id: 'd-sl', name: '左侧网', role: 'sideL', meshSizeMm: 120, twineDiaMm: 3.0, widthMeshes: 80, lengthMeshes: 360, cutRatio: 0.4 },
+      { id: 'd-wr', name: '右翼网', role: 'wingR', meshSizeMm: 260, twineDiaMm: 4.0, widthMeshes: 110, lengthMeshes: 220, cutRatio: 0.28 },
+      { id: 'd-wl', name: '左翼网', role: 'wingL', meshSizeMm: 260, twineDiaMm: 4.0, widthMeshes: 110, lengthMeshes: 220, cutRatio: 0.28 },
+      { id: 'd-cod', name: '网囊', role: 'codend', meshSizeMm: 60, twineDiaMm: 4.8, widthMeshes: 150, lengthMeshes: 170, cutRatio: 0.85 },
+    ],
+  },
+  {
+    id: 'gear-xy260',
+    name: '变水层拖网 XY-260',
+    kind: 'variable',
+    vessel: '浙岱渔 307',
+    netLengthM: 78,
+    mouthWidthDesignM: 26,
+    mouthHeightDesignM: 6.5,
+    meshSizeMm: 120,
+    twineDiaMm: 2.8,
+    material: 'PE',
+    floatsKg: 180,
+    ballastKg: 620,
+    twineCd: 1.2,
+    meshDragFactor: 2.2,
+    nodeBudget: 52000,
+    createdAt: T0 + 2,
+    builtin: true,
+    panels: [
+      { id: 'x-top', name: '背网', role: 'top', meshSizeMm: 140, twineDiaMm: 3.0, widthMeshes: 150, lengthMeshes: 300, cutRatio: 0.5 },
+      { id: 'x-bot', name: '腹网', role: 'bottom', meshSizeMm: 120, twineDiaMm: 3.2, widthMeshes: 150, lengthMeshes: 300, cutRatio: 0.45 },
+      { id: 'x-sr', name: '右侧网', role: 'sideR', meshSizeMm: 100, twineDiaMm: 2.6, widthMeshes: 64, lengthMeshes: 300, cutRatio: 0.4 },
+      { id: 'x-sl', name: '左侧网', role: 'sideL', meshSizeMm: 100, twineDiaMm: 2.6, widthMeshes: 64, lengthMeshes: 300, cutRatio: 0.4 },
+      { id: 'x-wr', name: '右翼网', role: 'wingR', meshSizeMm: 220, twineDiaMm: 3.4, widthMeshes: 90, lengthMeshes: 180, cutRatio: 0.3 },
+      { id: 'x-wl', name: '左翼网', role: 'wingL', meshSizeMm: 220, twineDiaMm: 3.4, widthMeshes: 90, lengthMeshes: 180, cutRatio: 0.3 },
+      { id: 'x-cod', name: '网囊', role: 'codend', meshSizeMm: 56, twineDiaMm: 4.0, widthMeshes: 120, lengthMeshes: 150, cutRatio: 0.85 },
+    ],
+  },
+];
+
+export const DEFAULT_CONDITIONS: Condition[] = [
+  {
+    id: 'cond-cruise',
+    name: '标准巡航工况',
+    gearId: 'gear-yt520',
+    boardId: 'board-v65',
+    shipSpeedKn: 3.6,
+    warpLengthM: 1300,
+    depthM: 220,
+    netDepthM: 0,
+    currentSpeedMs: 0.35,
+    currentDirDeg: 15,
+    note: '中层水层，顺偏流，典型作业',
+    builtin: true,
+  },
+  {
+    id: 'cond-fast',
+    name: '高速拖曳工况',
+    gearId: 'gear-yt520',
+    boardId: 'board-v65',
+    shipSpeedKn: 4.4,
+    warpLengthM: 1100,
+    depthM: 200,
+    netDepthM: 0,
+    currentSpeedMs: 0.2,
+    currentDirDeg: 0,
+    note: '提速追群，网口扩张',
+    builtin: true,
+  },
+  {
+    id: 'cond-deep',
+    name: '深水逆流工况',
+    gearId: 'gear-yt520',
+    boardId: 'board-e50',
+    shipSpeedKn: 3.2,
+    warpLengthM: 1700,
+    depthM: 300,
+    netDepthM: 0,
+    currentSpeedMs: 0.55,
+    currentDirDeg: 165,
+    note: '深水层，强逆流',
+    builtin: true,
+  },
+  {
+    id: 'cond-cross',
+    name: '横流工况',
+    gearId: 'gear-yt520',
+    boardId: 'board-v65',
+    shipSpeedKn: 3.8,
+    warpLengthM: 1400,
+    depthM: 240,
+    netDepthM: 0,
+    currentSpeedMs: 0.7,
+    currentDirDeg: 90,
+    note: '右舷横流，网形偏移',
+    builtin: true,
+  },
+  {
+    id: 'cond-bottom',
+    name: '底拖贴底工况',
+    gearId: 'gear-dw380',
+    boardId: 'board-r42',
+    shipSpeedKn: 3.0,
+    warpLengthM: 1200,
+    depthM: 120,
+    netDepthM: 0,
+    currentSpeedMs: 0.3,
+    currentDirDeg: 30,
+    note: '底层拖网，下纲贴底',
+    builtin: true,
+  },
+];
+
+/**
+ * 演示航次的 24 个工况时间点（每 15 分钟一个，共 5.75 小时）。
+ * 网位仪实测高度记录由 verify.ts 标定生成并写入 seed-data.generated.ts。
+ */
+export const DEMO_VOYAGE_ID = 'voyage-demo-20261118';
+
+export const DEMO_VOYAGE_META = {
+  id: DEMO_VOYAGE_ID,
+  name: '浙远渔889 · 2026-11-18 北太平洋拖网航次',
+  vessel: '浙远渔 889',
+  date: '2026-11-18',
+  gearId: 'gear-yt520',
+  boardId: 'board-v65',
+  note: '24 个网位仪采样点（15min/点），含变速、变深、海流转向过程；记录为内置合成实测数据。',
+};
+
+export const DEMO_CONDITION_TIMELINE: ConditionLike[] = [
+  { shipSpeedKn: 3.4, warpLengthM: 1250, depthM: 210, netDepthM: 0, currentSpeedMs: 0.30, currentDirDeg: 20 },
+  { shipSpeedKn: 3.5, warpLengthM: 1280, depthM: 215, netDepthM: 0, currentSpeedMs: 0.32, currentDirDeg: 18 },
+  { shipSpeedKn: 3.6, warpLengthM: 1300, depthM: 220, netDepthM: 0, currentSpeedMs: 0.35, currentDirDeg: 15 },
+  { shipSpeedKn: 3.7, warpLengthM: 1320, depthM: 225, netDepthM: 0, currentSpeedMs: 0.38, currentDirDeg: 12 },
+  { shipSpeedKn: 3.8, warpLengthM: 1340, depthM: 230, netDepthM: 0, currentSpeedMs: 0.40, currentDirDeg: 10 },
+  { shipSpeedKn: 3.9, warpLengthM: 1360, depthM: 235, netDepthM: 0, currentSpeedMs: 0.42, currentDirDeg: 8 },
+  { shipSpeedKn: 4.0, warpLengthM: 1380, depthM: 240, netDepthM: 0, currentSpeedMs: 0.45, currentDirDeg: 5 },
+  { shipSpeedKn: 4.2, warpLengthM: 1320, depthM: 235, netDepthM: 0, currentSpeedMs: 0.40, currentDirDeg: 0 },
+  { shipSpeedKn: 4.4, warpLengthM: 1200, depthM: 220, netDepthM: 0, currentSpeedMs: 0.30, currentDirDeg: -10 },
+  { shipSpeedKn: 4.5, warpLengthM: 1150, depthM: 210, netDepthM: 0, currentSpeedMs: 0.25, currentDirDeg: -20 },
+  { shipSpeedKn: 4.3, warpLengthM: 1180, depthM: 205, netDepthM: 0, currentSpeedMs: 0.22, currentDirDeg: -30 },
+  { shipSpeedKn: 4.0, warpLengthM: 1250, depthM: 200, netDepthM: 0, currentSpeedMs: 0.25, currentDirDeg: -45 },
+  { shipSpeedKn: 3.8, warpLengthM: 1350, depthM: 210, netDepthM: 0, currentSpeedMs: 0.35, currentDirDeg: -60 },
+  { shipSpeedKn: 3.6, warpLengthM: 1450, depthM: 225, netDepthM: 0, currentSpeedMs: 0.50, currentDirDeg: -80 },
+  { shipSpeedKn: 3.4, warpLengthM: 1550, depthM: 245, netDepthM: 0, currentSpeedMs: 0.62, currentDirDeg: -95 },
+  { shipSpeedKn: 3.3, warpLengthM: 1650, depthM: 260, netDepthM: 0, currentSpeedMs: 0.70, currentDirDeg: -110 },
+  { shipSpeedKn: 3.2, warpLengthM: 1700, depthM: 270, netDepthM: 0, currentSpeedMs: 0.72, currentDirDeg: -130 },
+  { shipSpeedKn: 3.2, warpLengthM: 1720, depthM: 275, netDepthM: 0, currentSpeedMs: 0.68, currentDirDeg: -150 },
+  { shipSpeedKn: 3.3, warpLengthM: 1680, depthM: 270, netDepthM: 0, currentSpeedMs: 0.60, currentDirDeg: 165 },
+  { shipSpeedKn: 3.5, warpLengthM: 1600, depthM: 260, netDepthM: 0, currentSpeedMs: 0.52, currentDirDeg: 175 },
+  { shipSpeedKn: 3.7, warpLengthM: 1500, depthM: 250, netDepthM: 0, currentSpeedMs: 0.45, currentDirDeg: 160 },
+  { shipSpeedKn: 3.8, warpLengthM: 1450, depthM: 240, netDepthM: 0, currentSpeedMs: 0.40, currentDirDeg: 140 },
+  { shipSpeedKn: 3.6, warpLengthM: 1400, depthM: 230, netDepthM: 0, currentSpeedMs: 0.36, currentDirDeg: 120 },
+  { shipSpeedKn: 3.5, warpLengthM: 1350, depthM: 225, netDepthM: 0, currentSpeedMs: 0.34, currentDirDeg: 100 },
+];
+
+export function buildDemoVoyagePlaceholder(): Voyage {
+  // 实际 samples/simTrace/stats/tuning 由 seed-data.generated.ts 注入
+  return {
+    ...DEMO_VOYAGE_META,
+    conditions: DEMO_CONDITION_TIMELINE.map((c) => ({ ...c })),
+    samples: [],
+  };
+}

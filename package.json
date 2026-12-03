@@ -1,0 +1,22 @@
+{
+  "name": "trawl-net-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "远洋拖网水下网形仿真系统 (TypeScript + WebGPU, 质点弹簧网衣 + 水流阻力, IndexedDB)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@webgpu/types": "^0.1.65",
+    "playwright-core": "^1.49.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "startedAt": "2026-12-03T20:23:25.580Z",
+  "routes": {
+    "gears": {
+      "ms": 2541,
+      "hasGear": true,
+      "hasBoard": false,
+      "hasVoyage": false,
+      "hasCompareStatus": false,
+      "hasStats": false,
+      "canvases": [],
+      "bodyLen": 912
+    },
+    "boards": {
+      "ms": 2014,
+      "hasGear": false,
+      "hasBoard": true,
+      "hasVoyage": false,
+      "hasCompareStatus": false,
+      "hasStats": false,
+      "canvases": [],
+      "bodyLen": 623
+    },
+    "conditions": {
+      "ms": 2014,
+      "hasGear": true,
+      "hasBoard": true,
+      "hasVoyage": false,
+      "hasCompareStatus": false,
+      "hasStats": false,
+      "canvases": [],
+      "bodyLen": 941
+    },
+    "voyage": {
+      "ms": 12024,
+      "hasGear": false,
+      "hasBoard": false,
+      "hasVoyage": true,
+      "hasCompareStatus": false,
+      "hasStats": true,
+      "canvases": [
+        {
+          "w": 1132,
+          "h": 458,
+          "cls": "webgl"
+        },
+        {
+          "w": 1518,
+          "h": 320,
+          "cls": ""
+        }
+      ],
+      "bodyLen": 1567
+    },
+    "compare": {
+      "ms": 45077,
+      "hasGear": true,
+      "hasBoard": true,
+      "hasVoyage": false,
+      "hasCompareStatus": true,
+      "hasStats": false,
+      "canvases": [
+        {
+          "w": 507,
+          "h": 418,
+          "cls": "webgl"
+        },
+        {
+          "w": 507,
+          "h": 418,
+          "cls": "webgl"
+        },
+        {
+          "w": 507,
+          "h": 418,
+          "cls": "webgl"
+        },
+        {
+          "w": 732,
+          "h": 280,
+          "cls": ""
+        },
+        {
+          "w": 732,
+          "h": 280,
+          "cls": ""
+        }
+      ],
+      "bodyLen": 717
+    }
+  },
+  "errors": [],
+  "sim": {
+    "backend": "webgpu",
+    "live": {
+      "fps": 52,
+      "physicsMs": 15,
+      "renderMs": 12.2,
+      "round": 224,
+      "backend": "webgpu",
+      "colorMode": "tension",
+      "running": true,
+      "qualityK": 4,
+      "netNodeCount": 62230,
+      "nodeCount": 62235,
+      "edgeCount": 124466,
+      "mouthHeightM": 15.977302074432373,
+      "mouthWidthM": 50.47191619873047,
+      "wingspanM": 48.51645278930664,
+      "sweepWidthM": 68,
+      "mouthAreaM2": 633.3490463102822,
+      "resistanceKn": 296.5464595755919,
+      "netDragKn": 83.77204863283329,
+      "maxTensionN": 371.38433837890625,
+      "meanTensionN": 2.4492547811083245,
+      "p95TensionN": 6.291250705718994,
+      "ringResidualPct": 5.475609676780326
+    }
+  },
+  "selfCheck": {
+    "gearNodeCounts": {
+      "gear-yt520": 62230,
+      "gear-dw380": 66555,
+      "gear-xy260": 55020
+    },
+    "minNetNodes": 55020,
+    "voyageMaxErrPct": 4.29,
+    "voyageMeanErrPct": 1.17,
+    "within10": true,
+    "benchmark": {
+      "gearId": "gear-yt520",
+      "netNodeCount": 62230,
+      "nodeCount": 62235,
+      "edgeCount": 124466,
+      "steps": 24,
+      "avgStepMs": 17.04,
+      "physicsFps": 59
+    },
+    "backend": "webgpu",
+    "liveFps": 52
+  },
+  "voyageChart": {
+    "w": 732,
+    "h": 280
+  },
+  "consoleErrorCount": 0,
+  "consoleTail": [
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] [WebGPU] device lost: Device was destroyed.",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] [WebGPU] device lost: Device was destroyed.",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "[warning] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ]
+}
